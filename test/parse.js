@@ -1203,6 +1203,66 @@ const tests = [
     ],
   },
   {
+    message:
+      "should end an unclosed function at the end of its unclosed string",
+    fixture: 'var("x',
+    expected: [
+      {
+        type: "function",
+        sourceIndex: 0,
+        sourceEndIndex: 6,
+        value: "var",
+        before: "",
+        after: "",
+        unclosed: true,
+        nodes: [
+          {
+            type: "string",
+            sourceIndex: 4,
+            sourceEndIndex: 6,
+            value: "x",
+            quote: '"',
+            unclosed: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    message: "should end an unclosed function at the end of its unclosed url",
+    fixture: "image-set(url(icon.svg",
+    expected: [
+      {
+        type: "function",
+        sourceIndex: 0,
+        sourceEndIndex: 22,
+        value: "image-set",
+        before: "",
+        after: "",
+        unclosed: true,
+        nodes: [
+          {
+            type: "function",
+            sourceIndex: 10,
+            sourceEndIndex: 22,
+            value: "url",
+            before: "",
+            after: "",
+            unclosed: true,
+            nodes: [
+              {
+                type: "word",
+                sourceIndex: 14,
+                sourceEndIndex: 22,
+                value: "icon.svg",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     message: "shouldn't throw an error on unopened function",
     fixture: "0 32 word ) ",
     expected: [
